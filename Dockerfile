@@ -1,5 +1,5 @@
-# Etapa 1: Construcción
-FROM golang:1.22-alpine AS builder
+# Etapa 1: Construcción (Cambiado a 1.24-alpine)
+FROM golang:1.24-alpine AS builder
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
