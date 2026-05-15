@@ -42,7 +42,7 @@ type VendorProfile struct {
 
 func initDB() {
 	// Cadena de conexión (DSN)
-	connStr := os.Getenv("POSTGRESS_CONN")
+	connStr := os.Getenv("POSTGRES_CONN")
 
 	var err error
 	db, err = sql.Open("postgres", connStr)
