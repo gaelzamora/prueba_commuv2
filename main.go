@@ -77,13 +77,24 @@ func main() {
 	initDB()
 
 	redisURL := os.Getenv("REDIS_URL") 
-	if redisURL == "" {
-		redisURL = "localhost:6379" // Por si estás en local
+	var opt *redis.Options
+	var err error
+
+	if redisURL != "" {
+		// Si estamos en Render, parseamos la URL completa segura
+		opt, err = redis.ParseURL(redisURL)
+		if err != nil {
+			log.Fatalf("Error al parsear la URL de Redis de Render: %v", err)
+		}
+	} else {
+		// Fallback para tu entorno local con Docker Compose
+		// Si estás corriendo Go fuera de Docker, puedes cambiar "cache:6379" por "localhost:6379"
+		opt = &redis.Options{
+			Addr: "cache:6379", 
+		}
 	}
 
-	rdb = redis.NewClient(&redis.Options{
-		Addr: redisURL,
-	})
+	rdb = redis.NewClient(opt)
 
 	r := chi.NewRouter()
 
